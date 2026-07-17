@@ -4,6 +4,7 @@ import { useState } from "react";
 import SocialLinks from "./socialLinks";
 
 const images = [
+  { src: "/images/gallery/RI-27.jpeg", alt: "Training Drill" },
   { src: "/images/gallery/IMG_0579-min.jpg", alt: "Training Drill" },
   { src: "/images/gallery/IMG_2408-min.jpg", alt: "Training Drill" },
   { src: "/images/gallery/IMG_3468-min.jpg", alt: "Training Drill" },

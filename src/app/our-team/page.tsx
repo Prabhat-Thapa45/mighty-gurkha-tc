@@ -63,32 +63,39 @@ const team = [
 
 const coreTeam = [
   {
-    name: "Kushal Chandra Thapa",
-    role: "P.T.I.",
+    name: "Kushal Magar",
+    role: "Head P.T.I.",
     responsibilities:
       "Make Trainig Plans and Monitor Daily Training.",
-    image: "/images/core-team/kushalChandraThapa.png",
+    image: "/images/core-team/kushalMagar.jpg",
   },
   {
-    name: "Khsitiz Rana Magar",
+    name: "Anil Poudel",
     role: "Trainer",
     responsibilities:
       "Guide physical, mental, and aptitude development.",
-    image: "/images/core-team/khsitizRanaMagar.jpeg",
+    image: "/images/core-team/anilPoudel.jpg",
   },
   {
-    name: "Amir Gurung",
+    name: "Ayush Pandey",
     role: "Trainer",
     responsibilities:
       "Specialize in endurance and agility programs.",
-    image: "/images/core-team/amirGurung.jpg",
+    image: "/images/core-team/ayushPandey.jpg",
   },
-  {
-    name: "Dhan Bahadur Magar",
+   {
+    name: "Sagar Bhujel",
     role: "Trainer",
     responsibilities:
       "Oversee obstacle course training and stamina building.",
-    image: "/images/core-team/dhanBahadurMagar.jpeg",
+    image: "/images/core-team/sagarBhujel.jpg",
+  },
+  {
+    name: "Mabeen BK",
+    role: "Trainer",
+    responsibilities:
+      "Oversee obstacle course training and stamina building.",
+    image: "/images/core-team/mabeenBK.jpg",
   },
   {
     name: "Kanchhi Maya Tamang",
