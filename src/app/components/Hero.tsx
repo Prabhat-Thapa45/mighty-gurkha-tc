@@ -79,7 +79,7 @@ export default function Hero() {
             </div>
 
             <div className="mt-12 flex gap-10">
-              {[["Success", "15%"], ["Trainers", "5+"], ["Batch", "2026"]].map(([label, val]) => (
+              {[["Success", "18%"], ["Trainers", "5+"], ["Batch", "2026"]].map(([label, val]) => (
                 <div key={label}>
                   <p className="text-2xl font-black text-white">{val}</p>
                   <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">{label}</p>
