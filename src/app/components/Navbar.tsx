@@ -79,7 +79,7 @@ export default function Navbar() {
               className="flex items-center gap-2 whitespace-nowrap rounded-full bg-green-700 p-2.5 font-semibold text-white hover:bg-green-800 xl:px-4 xl:py-2"
             >
               <FaWhatsapp className="text-xl" aria-hidden="true" />
-              <span className="hidden xl:inline">{PHONE_DISPLAY}</span>
+              <span className="hidden xl:inline">Reach Us</span>
             </a>
             <Link href="/#contact" onClick={(e) => handleNav(e, "#contact")} className="btn-primary whitespace-nowrap">
               Apply Now
@@ -132,7 +132,7 @@ export default function Navbar() {
               className="flex items-center justify-center gap-2 rounded-md bg-green-700 px-3 py-3 font-semibold text-white"
             >
               <FaWhatsapp className="text-xl" aria-hidden="true" />
-              WhatsApp {PHONE_DISPLAY}
+              WhatsApp 
             </a>
             <Link href="/#contact" onClick={(e) => handleNav(e, "#contact")} className="btn-primary block w-full text-center">
               Apply Now
