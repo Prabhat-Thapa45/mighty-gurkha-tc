@@ -241,14 +241,7 @@ export default function Hero() {
                   Apply for the 2028 batch
                   <span className="transition-transform group-hover:translate-x-1.5" aria-hidden="true">→</span>
                 </motion.a>
-                <motion.a
-                  href="#programs"
-                  whileHover={{ y: -4 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center justify-center border border-[#f4f5f0]/40 px-7 py-4 font-semibold transition-colors hover:bg-[#f4f5f0]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                >
-                  See training programs
-                </motion.a>
+                
               </motion.div>
             </div>
           </motion.div>
