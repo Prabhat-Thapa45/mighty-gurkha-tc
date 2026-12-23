@@ -1,107 +1,82 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Shield, Target, Users, Medal, CheckCircle } from "lucide-react";
+import { Barlow, Barlow_Condensed } from "next/font/google";
+import { motion, MotionConfig } from "framer-motion";
 
-const stats = [
-  { k: "10+", v: "Annual Aspirants", icon: <Users className="h-5 w-5" /> },
-  { k: "Elite", v: "Experienced Trainers", icon: <Medal className="h-5 w-5" /> },
-  { k: "Top 1%", v: "Selection Standard", icon: <Target className="h-5 w-5" /> },
-  { k: "24/7", v: "Mentorship Access", icon: <Shield className="h-5 w-5" /> },
+const body = Barlow({ subsets: ["latin"], weight: ["400", "600"] });
+const display = Barlow_Condensed({ subsets: ["latin"], weight: ["700"] });
+
+const facts = [
+  ["2021", "Academy established"],
+  ["5+", "Trainers"],
+  ["24/7", "Mentorship access"],
 ];
+
+const focus = [
+  "Selection-focused physical conditioning",
+  "Mock interviews and aptitude drills",
+  "Mental resilience and leadership building",
+];
+
+const reveal = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.3 },
+};
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          
-          {/* --- LEFT: Image Container (Strict No-Crop) --- */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="relative group"
-          >
-            {/* The Outer Frame */}
-            <div className="relative aspect-[4/5] w-full rounded-3xl bg-slate-50 border-2 border-slate-100 overflow-hidden shadow-xl">
-              {/* Image with object-contain to prevent cropping */}
-              <Image
-                src="/training.jpg"
-                alt="Elite Training at Mighty Gurkha"
-                fill
-                className="object-contain p-4 transition-transform duration-700 group-hover:scale-105"
-                priority
-              />
-              
-              {/* Subtle Branding Watermark */}
-              <div className="absolute top-8 left-8">
-                <div className="bg-emerald-600 text-white text-[10px] font-black uppercase tracking-[0.3em] px-3 py-1 rounded-sm shadow-lg">
-                  Est. 2021
-                </div>
-              </div>
-            </div>
-
-            {/* Tactical Detail Elements */}
-            <div className="absolute -bottom-4 -left-4 h-24 w-24 border-b-2 border-l-2 border-emerald-600 rounded-bl-3xl -z-10" />
-            <div className="absolute -top-4 -right-4 h-24 w-24 border-t-2 border-r-2 border-emerald-600 rounded-tr-3xl -z-10" />
+    <MotionConfig reducedMotion="user">
+      <section id="about" className={`${body.className} bg-[#f4f5f0] py-20 text-[#14261c]`}>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <motion.div {...reveal} className="relative mb-3 mr-3">
+            <div className="absolute inset-0 translate-x-3 translate-y-3 bg-[#b3202a]" aria-hidden="true" />
+            {/* Natural shape, so the photo isn't cropped */}
+            <Image
+              src="/training.jpg"
+              alt="Training at Mighty Gurkha"
+              width={1200}
+              height={900}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="relative h-auto w-full"
+            />
           </motion.div>
 
-          {/* --- RIGHT: Content --- */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-2 mb-4">
-                <div className="h-px w-8 bg-emerald-600" />
-                <span className="text-sm font-bold uppercase tracking-widest text-emerald-600">The Academy</span>
-              </div>
-              
-              <h2 className="text-4xl sm:text-5xl font-black text-slate-900 leading-[1.1]">
-                Forging the <span className="text-emerald-700">Elite Standards</span> of Selection.
-              </h2>
-              
-              <p className="mt-6 text-lg text-slate-600 leading-relaxed">
-                Mighty Gurkha Training Center is a specialized academy for those aiming for the **British Gurkha Army** and **Singapore Police Force**. We don&apos;t just provide fitness; we instill the mindset, discipline, and tactical awareness required to stand out among thousands.
-              </p>
+            <motion.h2 {...reveal} className={`${display.className} text-5xl uppercase leading-[0.95] sm:text-6xl`}>
+              Get ready for selection
+            </motion.h2>
+            <motion.p {...reveal} className="mt-5 text-lg leading-relaxed">
+              Mighty Gurkha Training Centre prepares aspirants for the British Army and
+              Singapore Police Force Gurkhas. Alongside fitness, we build the mindset,
+              discipline and awareness you need to stand out.
+            </motion.p>
 
-              <ul className="mt-8 space-y-3">
-                {["Selection-focused physical conditioning", "Mock interviews & aptitude drills", "Mental resilience & leadership building"].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-slate-700 font-medium">
-                    <CheckCircle className="h-5 w-5 text-emerald-500 shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* Stats Grid */}
-            <div className="mt-10 grid grid-cols-2 gap-4">
-              {stats.map((stat, idx) => (
-                <motion.div 
-                  key={stat.k}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="p-5 rounded-2xl border border-slate-100 bg-slate-50/50 flex flex-col items-center text-center hover:bg-white hover:shadow-lg transition-all cursor-default"
+            <ul className="mt-8">
+              {focus.map((item, i) => (
+                <motion.li
+                  key={item}
+                  {...reveal}
+                  transition={{ delay: i * 0.12 }}
+                  className="border-t border-[#14261c]/20 py-4 text-lg font-semibold"
                 >
-                  <div className="mb-3 text-emerald-600">
-                    {stat.icon}
-                  </div>
-                  <div className="text-2xl font-black text-slate-900 leading-none">{stat.k}</div>
-                  <div className="mt-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">{stat.v}</div>
-                </motion.div>
+                  {item}
+                </motion.li>
               ))}
-            </div>
-
-            
+            </ul>
           </div>
         </div>
-      </div>
-    </section>
+
+        <motion.dl {...reveal} className="mx-auto mt-16 grid max-w-6xl gap-8 px-5 sm:grid-cols-3 sm:px-8">
+          {facts.map(([value, label]) => (
+            <div key={label} className="flex flex-col border-l-4 border-[#b3202a] pl-4">
+              <dt className="order-2">{label}</dt>
+              <dd className={`${display.className} text-6xl leading-none`}>{value}</dd>
+            </div>
+          ))}
+        </motion.dl>
+      </section>
+    </MotionConfig>
   );
 }

@@ -1,6 +1,10 @@
-"use client";
+'use client'
+import React, { useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from "framer-motion";
+import { Quote, Star, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
-// Review data is kept here
+const css = `@keyframes rv-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }`;
 const reviewsData = [
   {
     name: "Binod Tamang",
@@ -48,158 +52,136 @@ const reviewsData = [
     image: "/images/reviewer/sumanTamang.JPG",
   },
 ];
-
-import React, { useState, useRef, useEffect } from "react";
-import Image from "next/image";
-import { motion} from "framer-motion";
-import { Quote, Star, ChevronDown, ChevronUp } from "lucide-react";
-
-const ReviewText = ({ text }: { text: string }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [canExpand, setCanExpand] = useState(false);
-  const textRef = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    if (textRef.current && textRef.current.scrollHeight > 72) {
-      // 72px approx 3 lines
-      setCanExpand(true);
-    }
-  }, [text]);
-
-  return (
-    <div className="relative">
-      <motion.p
-        ref={textRef}
-        initial={false}
-        animate={{ height: isExpanded ? "auto" : "72px" }}
-        className="text-slate-600 leading-relaxed text-sm overflow-hidden relative"
-      >
-        &quot;{text}&quot;
-        {!isExpanded && canExpand && (
-          <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-white to-transparent" />
-        )}
-      </motion.p>
-      {canExpand && (
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="flex items-center gap-1 text-xs font-bold text-emerald-600 mt-2 uppercase tracking-tighter hover:text-emerald-700 transition-colors"
-        >
-          {isExpanded ? (
-            <>
-              Read Less <ChevronUp size={14} />
-            </>
-          ) : (
-            <>
-              Read More <ChevronDown size={14} />
-            </>
-          )}
-        </button>
-      )}
-    </div>
-  );
-};
+const button =
+  "flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
 
 export default function Reviews() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [holding, setHolding] = useState(false); // mouse or keyboard is on the card
+  const reduce = useReducedMotion();
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box, { amount: 0.4 });
+
+  const total = reviewsData.length;
+  const review = reviewsData[active];
+  const go = (i: number) => setActive((i + total) % total);
+  // longer reviews stay on screen longer
+  const seconds = Math.max(7, review.text.split(" ").length / 3);
+  const running = inView && !paused && !holding;
+
   return (
-    <section id="reviews" className="py-24 bg-slate-50 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-2 text-emerald-600 font-bold tracking-widest uppercase text-sm mb-3"
-            >
-              <Star size={16} className="fill-emerald-600" />
-              Success Stories
-            </motion.div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl sm:text-5xl font-black text-slate-900 leading-tight"
-            >
-              Trusted by Hundreds of{" "}
-              <span className="text-emerald-600">Future Gurkhas.</span>
-            </motion.h2>
-          </div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-slate-500 max-w-xs italic border-l-2 border-emerald-500 pl-4"
+    <MotionConfig reducedMotion="user">
+      <style>{css}</style>
+      <section id="reviews" className="overflow-hidden bg-slate-50 py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center">
+            <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-600">
+              <Star size={16} className="fill-emerald-600" /> Success Stories
+            </p>
+            <h2 className="mt-3 text-4xl font-black leading-tight text-slate-900 sm:text-5xl">
+              Trusted by Hundreds of <span className="text-emerald-600">Future Gurkhas.</span>
+            </h2>
+            <p className="mt-4 italic text-slate-500">
+              &quot;Honest feedback from our recruits who are now serving in the British Army and SPF.&quot;
+            </p>
+          </motion.div>
+
+          {/* spotlight card */}
+          <div
+            ref={box}
+            onMouseEnter={() => setHolding(true)}
+            onMouseLeave={() => setHolding(false)}
+            onFocus={() => setHolding(true)}
+            onBlur={() => setHolding(false)}
+            className="relative mt-12 overflow-hidden rounded-3xl bg-white shadow-xl"
           >
-            &quot;Honest feedback from our recruits who are now serving in the
-            British Army and SPF.&quot;
-          </motion.p>
+            {!reduce && (
+              <div
+                key={active}
+                onAnimationEnd={() => go(active + 1)}
+                className="absolute inset-x-0 top-0 h-1.5 origin-left bg-emerald-500"
+                style={{ animation: `rv-fill ${seconds}s linear forwards`, animationPlayState: running ? "running" : "paused" }}
+              />
+            )}
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, x: 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -60 }}
+                transition={{ duration: 0.35 }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                onDragEnd={(_, info) => {
+                  if (Math.abs(info.offset.x) > 60) go(active + (info.offset.x < 0 ? 1 : -1));
+                }}
+                className="grid gap-8 p-6 sm:p-10 md:grid-cols-[220px_1fr]"
+              >
+                <div className="text-center">
+                  <motion.div
+                    initial={{ scale: 0.6, rotate: -8 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 160, damping: 12 }}
+                    className="relative mx-auto h-40 w-40 overflow-hidden rounded-full border-4 border-emerald-500 shadow-lg md:h-52 md:w-52"
+                  >
+                    <Image src={review.image} alt={review.name} fill sizes="208px" draggable={false} className="object-cover" />
+                  </motion.div>
+                  <h3 className="mt-4 text-xl font-black text-slate-900">{review.name}</h3>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-wider text-emerald-600">Successfully Selected</p>
+                  <div className="mt-3 flex justify-center gap-1">
+                    {[0, 1, 2, 3, 4].map((s) => (
+                      <motion.span key={s} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2 + s * 0.08, type: "spring" }}>
+                        <Star size={18} className="fill-amber-400 text-amber-400" />
+                      </motion.span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Quote aria-hidden="true" className="h-12 w-12 text-emerald-200" />
+                  <blockquote tabIndex={0} className="mt-3 h-64 overflow-y-auto pr-2 text-lg leading-relaxed text-slate-700">
+                    {review.text}
+                  </blockquote>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* controls */}
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <button type="button" className={button} onClick={() => go(active - 1)} aria-label="Previous review">
+              <ChevronLeft />
+            </button>
+            {!reduce && (
+              <button type="button" className={button} onClick={() => setPaused(!paused)} aria-label={paused ? "Play reviews" : "Pause reviews"}>
+                {paused ? <Play size={20} /> : <Pause size={20} />}
+              </button>
+            )}
+            <button type="button" className={button} onClick={() => go(active + 1)} aria-label="Next review">
+              <ChevronRight />
+            </button>
+          </div>
+
+          {/* every face, one tap away */}
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            {reviewsData.map((r, i) => (
+              <motion.button
+                key={r.name}
+                type="button"
+                onClick={() => go(i)}
+                whileHover={{ y: -6, scale: 1.1 }}
+                aria-label={`Read ${r.name}'s review`}
+                aria-current={i === active ? "true" : undefined}
+                className={`relative h-14 w-14 overflow-hidden rounded-full border-4 transition ${i === active ? "border-emerald-500" : "border-transparent opacity-50 grayscale hover:opacity-100 hover:grayscale-0"}`}
+              >
+                <Image src={r.image} alt="" fill sizes="56px" className="object-cover" />
+              </motion.button>
+            ))}
+          </div>
         </div>
-
-        {/* Reviews Grid */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={{
-            hidden: { opacity: 0 },
-            show: {
-              opacity: 1,
-              transition: { staggerChildren: 0.1 },
-            },
-          }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {reviewsData.map((review, i) => (
-            <motion.div
-              key={i}
-              variants={{
-                hidden: { opacity: 0, y: 30 },
-                show: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { type: "spring", stiffness: 100 },
-                },
-              }}
-              whileHover={{ y: -5 }}
-              className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 relative group"
-            >
-              <Quote className="absolute top-6 right-8 text-slate-100 h-12 w-12 group-hover:text-emerald-50 transition-colors" />
-
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={14}
-                    className="fill-amber-400 text-amber-400"
-                  />
-                ))}
-              </div>
-
-              <ReviewText text={review.text} />
-
-              <div className="mt-8 flex items-center gap-4">
-                <div className="relative h-12 w-12 shrink-0 rounded-full overflow-hidden border-2 border-emerald-500 shadow-md">
-                  <Image
-                    src={review.image}
-                    alt={review.name}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 leading-none">
-                    {review.name}
-                  </h4>
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-emerald-600 mt-1">
-                    Successfully Selected
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }
