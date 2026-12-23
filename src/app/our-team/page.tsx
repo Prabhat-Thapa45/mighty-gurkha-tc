@@ -23,10 +23,10 @@ const team: Member[] = [
 
 const coreTeam: Member[] = [
   { name: "Kushal Magar", role: "Head P.T.I.", responsibilities: "Make training plans and monitor daily training.", image: "/images/core-team/kushalMagar.jpg" },
-  { name: "Anil Poudel", role: "Trainer", responsibilities: "Guide physical, mental, and aptitude development.", image: "/images/core-team/anilPoudel.jpg" },
+  { name: "Suraj Tamang", role: "Trainer", responsibilities: "Guide physical, mental, and aptitude development.", image: "/images/core-team/surajTamang.jpeg" },
   { name: "Ayush Pandey", role: "Trainer", responsibilities: "Specialize in endurance and agility programs.", image: "/images/core-team/ayushPandey.jpg" },
-  { name: "Sagar Bhujel", role: "Trainer", responsibilities: "Oversee obstacle course training and stamina building.", image: "/images/core-team/sagarBhujel.jpg" },
-  { name: "Mabeen BK", role: "Trainer", responsibilities: "Oversee obstacle course training and stamina building.", image: "/images/core-team/mabeenBK.jpg" },
+  { name: "Kamal Budha Magar", role: "Trainer", responsibilities: "Oversee obstacle course training and stamina building.", image: "/images/core-team/kamalMagar.jpeg" },
+  { name: "Muskan Gurung", role: "Trainer", responsibilities: "Oversee obstacle course training and stamina building.", image: "/images/core-team/muskanGurung.jpeg" },
   { name: "Kanchhi Maya Tamang", role: "Kitchen & Nutrition", responsibilities: "Prepare healthy and nutritious meals for trainees.", image: "/images/core-team/kanchhiMayaTamang.jpeg" },
 ];
 
